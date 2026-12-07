@@ -12,19 +12,24 @@ const { project: p } = Astro.props as { project: Project };
 const idx = projects.findIndex((x) => x.slug === p.slug);
 const next = projects[(idx + 1) % projects.length];
 const related = p.services.map((s) => getService(s)!).filter(Boolean);
+const roc = p.slug === "roc-kon-concrete";
+const headline = "Roc-Kon Concrete | Local SEO Case Study | Charlotte Smith";
+const summary = roc
+  ? "Roc-Kon Concrete in Kamloops saw 78% more taps on its Google Business Profile call button, up from 37 to 66 across two nine-month periods."
+  : p.summary;
 const ld = {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
-  name: `${p.client}: ${p.category}`,
-  description: p.summary,
+  name: roc ? headline : `${p.client}: ${p.category}`,
+  description: summary,
   creator: { "@id": new URL("/about/#charlotte", Astro.site!).href },
   ...(p.cover ? { image: p.cover.media.src.startsWith("http") ? p.cover.media.src : new URL(p.cover.media.src, Astro.site!).href } : {}),
   ...(p.period ? { dateCreated: p.period } : {}),
 };
 ---
 <Base
-  title={`${p.client} | ${p.category.split(" · ")[0]} Case Study | Charlotte Smith`}
-  description={`${p.summary} See the brief, my role and the work delivered.`}
+  title={roc ? headline : `${p.client} | ${p.category.split(" · ")[0]} Case Study | Charlotte Smith`}
+  description={roc ? summary : `${p.summary} See the brief, my role and the work delivered.`}
   noindex={p.thin}
   crumbs={[{ name: "Work", href: "/work/" }, { name: p.client, href: `/work/${p.slug}/` }]}
   jsonLd={ld}
@@ -36,7 +41,7 @@ const ld = {
         <div class="stack" style="gap: 20px;">
           <p class="eyebrow"><span class="star" aria-hidden="true">✦</span>Case study</p>
           <h1 class="display">{p.client}</h1>
-          <p class="lead">{p.summary}</p>
+          <p class="lead">{summary}</p>
         </div>
         <dl class="cs-meta">
           <div><dt>Services</dt><dd>{p.category}</dd></div>
@@ -64,7 +69,7 @@ const ld = {
       <div class="wrap cs-body">
         <div class="stack" style="gap: 18px;">
           <h2 id="brief" class="h3">The brief</h2>
-          {p.brief.map((t) => <p class="lead" style="max-width: none;">{t}</p>)}
+          {roc ? <p class="lead">Roc-Kon wanted to refresh its brand and plan what to share on social media. In Kamloops, British Columbia, prospective customers often knew the job they needed done before they knew who to call. Of 32 search terms reported for the company’s Google Business Profile, 30 left out its name. People searched for help with slab levelling, cracked concrete and patio repairs.</p> : p.brief.map((t) => <p class="lead" style="max-width: none;">{t}</p>)}
           {p.facts && (
             <dl class="facts">
               {p.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
@@ -79,6 +84,25 @@ const ld = {
         </div>
       </div>
     </section>
+
+    {roc && (
+      <section class="section-tight" aria-labelledby="local-results">
+        <div class="wrap stack" style="gap: 20px;">
+          <h2 id="local-results" class="h2">Local search results in Kamloops</h2>
+          <div class="stack" style="max-width: 72ch; gap: 18px;">
+            <p>I developed a social media plan for Roc-Kon, setting out what to cover on each platform and how the channels would work together. The project also included a website refresh.</p>
+            <h3 class="h3">78% more taps to call</h3>
+            <p>In the first nine months, visitors tapped the call button on Roc-Kon’s Google Business Profile 37 times. In the next nine months, they tapped it 66 times. Requests for directions held steady at 374 in each period.</p>
+            <p>Across the full 18 months, the profile recorded 5,300 views and 1,273 actions. Those actions included 103 taps to call, 748 requests for directions and 422 clicks through to the website.</p>
+            <h3 class="h3">What happened on the website?</h3>
+            <p>From August 2025 to 6 December 2026, Google Search recorded 16,894 impressions and 516 clicks to the site. Website contact tracking began on 12 June 2026. By 6 December, visitors had clicked email links 27 times and phone links 12 times. Four people submitted seven quote forms.</p>
+            <p>My next priority would be the mobile experience. Someone searching for slab jacking in Kamloops should be able to see a similar local repair, check the service area and call straight from that page.</p>
+            <p><small>Source: Roc-Kon Concrete Ltd., Digital Performance Report, 10 June 2025 to 6 December 2026, pp. 2–6. The first period ended on 7 March 2026 and the second began on 8 March. Taps and clicks indicate intent. The report does not establish completed calls, booked jobs or revenue.</small></p>
+            <p>Wondering how local customers find you? Explore my <a class="textlink" href="/services/seo/">SEO services</a> or <a class="textlink" href="/contact/">talk to me about your website</a>.</p>
+          </div>
+        </div>
+      </section>
+    )}
 
     {p.gallery && p.gallery.length > 0 && (
       <section class="section band" aria-labelledby="gallery">
