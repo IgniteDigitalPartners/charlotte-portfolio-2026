@@ -11,6 +11,89 @@ export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
 }
 const { service: s } = Astro.props as { service: Service };
+const guidance: Record<string,string[]> = {
+  "social-media": [
+    "Social Media Management for Small Businesses",
+    "Choose a graphics pack from €45 or ongoing social media support. I plan posts around the questions customers ask before they buy.",
+    "Which posts should you repeat?",
+    "Look at the last five messages that turned into genuine enquiries. Use the questions behind them to plan your next posts. A free checklist can help you review what’s already working.",
+    "outsourced-marketing-manager",
+    "Outsourced marketing management",
+    "blog/agency-or-consultant",
+    "Marketing agency or freelance consultant?"
+  ],
+  "brand-strategy-identity": [
+    "Brand Strategy, Logo Design & Visual Identity",
+    "Define who your brand is for, what makes it recognisable and how to use your logo, colours and messaging across your website and social channels.",
+    "Do you need a new logo?",
+    "Put your proposal, homepage and most recent social post side by side. If the problem is inconsistent use of an existing identity, a practical style guide may be enough.",
+    "marketing-for-professional-services",
+    "Marketing for professional services",
+    "blog/agency-or-consultant",
+    "Marketing agency or freelance consultant?"
+  ],
+  "marketing-strategy-consultancy": [
+    "Marketing Strategy Consultant for UK & Malta",
+    "Work with a Malta-based marketing consultant on a one-off strategy session, a practical marketing plan or ongoing support for your UK or Malta business.",
+    "Which level of support fits?",
+    "Bring one decision to a €95 strategy session. If several suppliers need direction, we can work out who owns each priority and agree how often to review the results.",
+    "freelance-marketing-consultant-uk",
+    "Freelance marketing consultant for UK businesses",
+    "blog/what-a-fractional-cmo-does",
+    "What does a fractional CMO actually do?"
+  ],
+  "website-design": [
+    "Small Business Website Design & Support",
+    "Build or improve your small business website with clear service pages, mobile-friendly layouts and a straightforward route from first visit to enquiry.",
+    "Refresh a page or rebuild?",
+    "If people reach the right service but rarely contact you, start with a €125 landing page review. A rebuild makes more sense when navigation and content cause problems across the site.",
+    "small-business-website-design-seo",
+    "Website design and SEO for small businesses",
+    "blog/website-losing-customers",
+    "Is your website losing you customers?"
+  ],
+  "seo": [
+    "Local SEO & Google Business Profile Services",
+    "Improve local search visibility with a Google Business Profile setup from €75, service page optimisation and technical SEO checks for your website.",
+    "Maps or your website first?",
+    "Search for one service in your town. If your profile appears but customers cannot check your area or hours, start there. If the right page is missing from search, check indexing and page content.",
+    "digital-marketing-consultant-malta",
+    "Digital marketing consultant in Malta",
+    "blog/missing-from-google",
+    "Why isn’t my business showing up on Google?"
+  ],
+  "paid-advertising": [
+    "Google Ads & Meta Ads Management",
+    "Plan Google and Meta advertising around a clear budget. Review landing pages, targeting and the cost of enquiries that match your services.",
+    "What is a useful enquiry worth?",
+    "If one in five suitable enquiries becomes a customer, divide your target acquisition cost by five. Use that figure to judge campaigns alongside the quality of the enquiries.",
+    "construction-marketing",
+    "Digital marketing for construction companies",
+    "blog/more-leads-same-budget",
+    "How to generate more leads on the same ad budget"
+  ],
+  "email-marketing-crm": [
+    "Email Marketing, Newsletters & CRM Setup",
+    "Set up a newsletter, organise your CRM and plan follow-up emails so new enquiries reach the right person and existing customers hear from you.",
+    "Where does follow-up break down?",
+    "Take one test enquiry from submission to reply. Check who sees it, who owns the next action and whether automated reminders stop when someone replies.",
+    "outsourced-marketing-manager",
+    "Outsourced marketing management",
+    "blog/small-business-marketing-budget",
+    "How much should a small business spend on marketing?"
+  ],
+  "b2b-lead-generation": [
+    "B2B Lead Generation & LinkedIn Consulting",
+    "Define your ideal business clients, sharpen your LinkedIn profile and plan personal outreach for professional services and B2B sales teams.",
+    "Who should hear from you first?",
+    "Start with three recent projects you would happily repeat. Identify the decision maker and the event that prompted each conversation. Use those details to narrow your prospect list.",
+    "marketing-for-professional-services",
+    "Marketing for professional services",
+    "blog/more-leads-same-budget",
+    "How to generate more leads on the same ad budget"
+  ]
+};
+const [title,description,question,answer,market,marketTitle,post,postTitle] = guidance[s.slug] ?? [s.metaTitle,s.metaDescription];
 const pk = (s.ways.packages ?? []).map((id) => packages.find((p) => p.id === id)!);
 const work = projects.filter((p) => p.services.includes(s.slug) && !p.thin).slice(0, 2);
 const workAll = work.length ? work : projects.filter((p) => p.services.includes(s.slug)).slice(0, 2);
@@ -22,7 +105,7 @@ const ld = [
     "@type": "Service",
     name: s.name,
     serviceType: s.name,
-    description: s.metaDescription,
+    description,
     provider: { "@id": new URL("/#business", siteUrl).href },
     areaServed: "Worldwide",
     url: new URL(`/services/${s.slug}/`, siteUrl).href,
@@ -37,7 +120,7 @@ const ld = [
   },
 ];
 ---
-<Base title={s.metaTitle} description={s.metaDescription} crumbs={[{ name: "Services", href: "/services/" }, { name: s.name, href: `/services/${s.slug}/` }]} jsonLd={ld}>
+<Base title={question ? title + " | Charlotte Smith" : title} description={description} crumbs={[{ name: "Services", href: "/services/" }, { name: s.name, href: `/services/${s.slug}/` }]} jsonLd={ld}>
   <section class="page-hero">
     <div class="wrap stack" style="gap: 22px; max-width: 1000px; margin-inline: 0;">
       <p class="eyebrow"><span class="star" aria-hidden="true">✦</span>Marketing service</p>
@@ -46,6 +129,7 @@ const ld = [
       <div class="btn-row">
         {pk.length ? <a class="btn btn-dark" href="#packages">See prices</a> : <a class="btn btn-dark" href="/contact/">Request a quote</a>}
         <a class="btn btn-line" href="/contact/">Ask a question</a>
+        {s.slug === "social-media" && <a class="btn btn-line" href="/free-audit/">Free social media checklist</a>}
       </div>
     </div>
   </section>
@@ -98,6 +182,13 @@ const ld = [
     </section>
   )}
 
+  {question && <section class="section-tight"><div class="wrap stack" style="gap: 18px;">
+    <h2 class="h3">{question}</h2><p style="max-width:70ch">{answer}</p>
+    <p><a class="textlink" href={`/${market}/`}>{marketTitle}</a></p>
+    <p><a class="textlink" href={`/${post}/`}>{postTitle}</a></p>
+    {s.slug === "seo" && <p><a class="textlink" href="/work/roc-kon-concrete/">Roc-Kon Concrete case study: 78% more taps to call</a></p>}
+    {s.slug === "marketing-strategy-consultancy" && <p><a class="textlink" href="/fractional-cmo/">Explore fractional CMO support</a></p>}
+  </div></section>}
   <section class="section" aria-labelledby="faq">
     <div class="wrap narrow stack" style="gap: 24px; margin-inline: auto;">
       <h2 id="faq" class="h2">Questions</h2>
