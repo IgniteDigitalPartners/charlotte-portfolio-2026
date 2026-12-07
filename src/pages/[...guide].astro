@@ -1,0 +1,195 @@
+---
+import Base from "../layouts/Base.astro";
+import { services } from "../data/services";
+export function getStaticPaths() {
+  const pages = [
+  [
+    "freelance-marketing-consultant-uk",
+    "Freelance marketing consultant for UK businesses",
+    "marketing-strategy-consultancy",
+    "If you run a UK business and marketing keeps landing back on your desk, I can help you decide what to keep, what to stop and who should own each job. I work remotely from Malta.",
+    "What would you hand over first?",
+    "Send me the last three enquiries you wanted more of, with personal details removed. We’ll look at how those people found you, which page they read and what persuaded them to get in touch. That gives us a starting point for a brief your team can actually use.",
+    "A session or ongoing support?",
+    "A strategy session suits a single decision, such as whether to invest in search or referrals. If you also need someone to plan campaigns and review results, ask for a monthly scope. My published prices are in euros."
+  ],
+  [
+    "digital-marketing-consultant-malta",
+    "Digital marketing consultant in Malta",
+    "seo",
+    "I’m based in Birkirkara and help businesses in Malta make it easier for customers to find a service, check the details and get in touch.",
+    "Start with the questions people ask on WhatsApp",
+    "If you answer “Do you cover Sliema?” or “Can I book on Saturday?” every week, put those answers beside the service on your website. Check the same details on your Google Business Profile. A customer on a phone should be able to act without opening three tabs.",
+    "Choose the right starting point",
+    "If customers struggle to find you on Maps, start with the €75 Google Business Profile setup. If they already visit your website but rarely enquire, a €125 landing page review tackles a different problem."
+  ],
+  [
+    "fractional-cmo",
+    "Fractional CMO support for small businesses",
+    "marketing-strategy-consultancy",
+    "A founder with an agency, a designer and a sales team can still end up making every marketing decision. Fractional leadership gives those decisions a regular owner.",
+    "What I’d bring to the first planning meeting",
+    "We’d pick a commercial goal and work backwards from the sales pipeline. If quotes are plentiful but few turn into projects, I’d review the offer and follow-up before asking anyone to buy more traffic.",
+    "What stays with your team?",
+    "We agree who sets priorities, who signs off spend and who delivers each campaign. If your direction is already clear and the gap is day-to-day delivery, outsourced management may be a better fit."
+  ],
+  [
+    "outsourced-marketing-manager",
+    "Outsourced marketing management",
+    "social-media",
+    "You have a plan. The newsletter is late, the designer is waiting for copy and nobody has checked where last month’s enquiries came from. This is where I can help.",
+    "How a working month could look",
+    "We choose one priority, agree the approvals and map the work onto a calendar. For a service launch that might mean a landing page first, then a customer email, social posts and a follow-up for people who ask for details.",
+    "What to include in your brief",
+    "Tell me which channels are active, who can approve content and which tasks keep slipping. I’ll separate recurring work from one-off projects so you can see what a monthly arrangement would cover."
+  ],
+  [
+    "marketing-for-professional-services",
+    "Marketing for professional services",
+    "b2b-lead-generation",
+    "A referral often arrives on your website with one question in mind. Have you worked on a problem like mine? I help consultants and specialist firms answer it clearly.",
+    "Turn expertise into evidence",
+    "Take a recent assignment and describe the decision the client faced, what you recommended and what changed. Where confidentiality matters, remove identifying details and agree what can be shared before publishing.",
+    "Give referrals a useful next step",
+    "Link that example from the relevant service page. Invite readers to describe the decision they need to make and their timeframe. Review how many conversations fit your expertise before commissioning more content."
+  ],
+  [
+    "construction-marketing",
+    "Digital marketing for construction companies",
+    "seo",
+    "A homeowner searching for slab levelling wants to know whether you cover their town, have handled a similar repair and can provide a quote. Those three questions shape the page I’d build.",
+    "What Roc-Kon Concrete’s data showed",
+    "In Kamloops, 30 of 32 reported Google Business Profile search terms left out the company name. Taps on the call button rose from 37 to 66 across two nine-month periods. Those taps tell us about intent. Completed jobs need to be checked against estimates and bookings.",
+    "From a site photo to a quote request",
+    "Pair an approved before-and-after photo with the location, problem and repair method. Place the quote button beside it. Ask for the town and job type first so the person answering can check whether the work fits."
+  ],
+  [
+    "small-business-website-design-seo",
+    "Website design and SEO for small businesses",
+    "website-design",
+    "Before redesigning a small business website, I check which pages already bring enquiries. A fresh design should keep those routes open.",
+    "Plan the pages around buying decisions",
+    "List your three most valuable services. For each, choose one example of your work, the question you hear most and a sensible next step. If two services need the same answers, they may belong on one page.",
+    "Protect the traffic you have",
+    "Keep useful URLs, map redirects for anything moving and test the enquiry form on a phone. After launch, compare search clicks and successful submissions with the same period before the change."
+  ],
+  [
+    "blog/consultant-cost-uk",
+    "How much does a marketing consultant cost in the UK?",
+    "marketing-strategy-consultancy",
+    "Two quotes can look miles apart because one buys advice and the other includes delivery. Here’s how I’d compare them, using my own euro prices as examples.",
+    "Price the decision first",
+    "My marketing call is €45 and a strategy session is €95. If you already know which page needs attention, a €125 landing page review gives you a way to scope that task separately. These are my fees, not UK market averages.",
+    "Ask for the same breakdown",
+    "Give each consultant one objective and ask what you’ll receive, who implements it, how many revisions are included and which costs recur. Compare the total for the first three months in one currency, including any applicable taxes and software."
+  ],
+  [
+    "blog/website-losing-customers",
+    "Is your website losing you customers?",
+    "website-design",
+    "Open your busiest service page on a phone and hand it to someone who has never used your site. Ask them to find out what happens after they request a quote.",
+    "Watch where they hesitate",
+    "If they scroll past the button twice, try a label that says what it does. If they stop at the form, check whether you’re asking for a budget or a full brief before explaining what the first conversation involves.",
+    "Check the last step yourself",
+    "Send a clearly labelled test enquiry. Confirm it arrives in the right inbox and that the visitor sees a useful confirmation. Track successful submissions separately from button clicks so a broken form cannot look like a good week."
+  ],
+  [
+    "blog/agency-or-consultant",
+    "Marketing agency or freelance consultant?",
+    "marketing-strategy-consultancy",
+    "Start with the work on your desk. A one-off positioning decision and a launch across five channels need different kinds of support.",
+    "When I’d choose an agency",
+    "If filming, development, design and media buying all need to happen in the same week, ask an agency who will cover each discipline. Check who manages dependencies and what happens when the launch date moves.",
+    "When I’d choose a consultant",
+    "If you already have capable suppliers but no agreed direction, a consultant can help decide which work matters. Ask both options to walk you through their first fortnight. Compare the decisions they’ll take off your desk."
+  ],
+  [
+    "blog/more-leads-same-budget",
+    "How to generate more leads on the same ad budget",
+    "paid-advertising",
+    "Before increasing spend, compare the promise in your busiest advert with the first sentence on the page it opens. Would a visitor recognise the offer?",
+    "Follow one advert through",
+    "If an advert promises a patio repair quote and sends people to a general construction homepage, try the repair page instead. Show coverage, an example and the route to a quote together. Leave the audience and budget unchanged while you test.",
+    "Count the enquiries you can use",
+    "Divide spend by enquiries that match your service and area. For example, €300 divided by six suitable enquiries is €50 each. A cheaper form submission can still cost more if most requests fall outside your area."
+  ],
+  [
+    "blog/missing-from-google",
+    "Why isn’t my business showing up on Google?",
+    "seo",
+    "First separate two questions. Can Google find the page, and does it show it for the searches your customers make?",
+    "Check one exact address",
+    "Inspect the service URL in Google Search Console. If it points to a different canonical page, check whether that is intentional. If it is excluded by a noindex instruction, establish why before changing it. Booking confirmations usually belong outside search.",
+    "Look at real queries",
+    "For an indexed page, filter the performance report by that URL. If impressions come mainly from your business name, add the language customers use to describe the job, a genuine example and the area you serve. Compare equivalent periods after the change."
+  ],
+  [
+    "blog/local-construction-enquiries",
+    "How contractors can win more local enquiries",
+    "seo",
+    "A homeowner may search for “crack repair” long before they know which contractor to call. Roc-Kon Concrete’s search data gives a useful example.",
+    "Look beyond the company name",
+    "Thirty of the 32 reported profile search terms omitted Roc-Kon’s name. Take one specific service from your own report and find a completed job that illustrates it. Explain what the customer noticed and how the team assessed the problem.",
+    "Close the loop with the estimator",
+    "Ask whoever takes calls to record job type, location and whether an estimate was arranged. Compare that log with profile activity each month. Call taps can rise while suitable estimates stay flat, and those situations need different responses."
+  ],
+  [
+    "blog/what-a-fractional-cmo-does",
+    "What does a fractional CMO actually do?",
+    "marketing-strategy-consultancy",
+    "Imagine sales wants better leads, the agency wants a bigger budget and the founder wants a new website. Someone has to decide which problem comes first.",
+    "A practical first decision",
+    "Review a sample of lost opportunities with sales. If most prospects need a service you do not offer, look at targeting and page copy. If strong prospects go quiet after a proposal, examine the follow-up before rebuilding the website.",
+    "What to expect from the role",
+    "Ask for a short list of priorities, a named owner for each and an agreed date to review progress. If the priorities are already settled and you need someone to organise delivery, a marketing manager may be the better hire."
+  ],
+  [
+    "blog/small-business-marketing-budget",
+    "How much should a small business spend on marketing?",
+    "marketing-strategy-consultancy",
+    "I’d start with capacity. If you can take on two more projects next month, work out how many suitable conversations you need to fill those spaces.",
+    "Work backwards from booked projects",
+    "In a hypothetical business that wins one in four qualified enquiries, two projects need about eight enquiries. If the business can afford €100 in marketing per new customer, the total allowance is €200, or €25 per qualified enquiry.",
+    "Include the whole cost",
+    "Subtract fixed costs such as creative work and software before assigning money to ads. Replace the example figures with your actual margins and close rate. If the numbers no longer work, revisit the offer or follow-up first."
+  ]
+];
+  return ["blog", ...pages.map(p => p[0])].map(guide => ({ params: { guide }, props: { guide, pages } }));
+}
+const { guide, pages } = Astro.props as {guide:string; pages:string[][]};
+const index = guide === "blog";
+const post = guide.startsWith("blog/");
+const [,title,slug,desc,h2,a,h3,b] = pages.find(p => p[0] === guide) ?? ["","Marketing guides for small businesses","","Practical advice on local search, marketing costs, websites and winning enquiries from Charlotte Smith, an independent consultant based in Malta."];
+const service = services.find(s => s.slug === slug);
+const paired = [0,4,6,2,7,5,1,3];
+const i = pages.findIndex(p=>p[0]===guide);
+const related = post ? pages[paired[i-7]] : pages[7+paired.indexOf(i)];
+const ld = { "@context":"https://schema.org", "@type": index ? "CollectionPage" : post ? "BlogPosting" : "Service", name:title, description:desc, url:new URL(Astro.url.pathname,Astro.site!).href, ...(post ? {headline:title,author:{"@type":"Person",name:"Charlotte Smith",url:new URL("/about/",Astro.site!).href}} : index ? {} : {provider:{"@id":new URL("/#business",Astro.site!).href}}) };
+---
+<Base title={title + " | Charlotte Smith"} description={desc} jsonLd={ld} type={post ? "article" : "website"} crumbs={[...(post ? [{name:"Blog",href:"/blog/"}] : []),{name:title,href:Astro.url.pathname}]}>
+  <article class="wrap reading">
+    <p class="eyebrow">{post ? "By Charlotte Smith" : index ? "The blog" : "Independent marketing consultancy"}</p>
+    <h1 class="display">{title}</h1>
+    <p class="lead">{desc}</p>
+    {index ? [pages.slice(7),pages.slice(0,7)].map((group,n)=><section><h2 class="h3">{n ? "Find marketing support" : "Practical guides"}</h2>
+      {group.map(p=><div class="entry"><a href={`/${p[0]}/`}>{p[1]}</a>{!n && <p>{p[3]}</p>}</div>)}</section>) :
+      <section>
+        <h2 class="h3">{h2}</h2><p>{a}</p>
+        {guide.includes("construction") && <p><a href="/work/roc-kon-concrete/">Read the Roc-Kon Concrete case study</a></p>}
+        <h2 class="h3">{h3}</h2><p>{b}</p>
+        <div class="entry">{service && <p><a href={`/services/${slug}/`}>{service.name}</a></p>}
+        <p><a href={`/${related[0]}/`}>{related[1]}</a></p>
+        <p><a href="/blog/">All marketing guides</a></p></div>
+      </section>}
+    <div class="btn-row"><a class="btn btn-dark" href="/contact/">Talk to Charlotte</a><a class="btn btn-line" href="/packages/">Compare packages</a></div>
+  </article>
+</Base>
+<style>
+.reading{max-width:820px;padding-block:clamp(38px,7vw,90px);overflow-wrap:anywhere}
+.reading h1{font-size:clamp(36px,5vw,68px);margin:18px 0 26px}
+.reading h2{margin:38px 0 16px}
+.reading section p{line-height:1.75;margin:12px 0}
+.entry{border-top:1px solid #d7cabb;padding:20px 0;margin-top:20px}
+.reading section a{text-decoration:underline;text-underline-offset:4px}
+.reading .btn-row{margin-top:32px}
+</style>
