@@ -23,6 +23,8 @@ const year = new Date().getFullYear();
         <ul>
           <li><a href="/work/">Work</a></li>
           <li><a href="/packages/">Packages</a></li>
+          <li><a href="/blog/">Marketing blog</a></li>
+          <li><a href="/free-audit/">Free social media checklist</a></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
@@ -44,6 +46,15 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
+<script>
+  document.addEventListener("click", (event) => {
+    const link = event.target instanceof Element ? event.target.closest("a") : null;
+    if (!(link instanceof HTMLAnchorElement)) return;
+    const method = link.protocol === "mailto:" ? "email" : link.protocol === "tel:" ? "phone" :
+      ["wa.me","api.whatsapp.com","www.whatsapp.com"].includes(link.hostname) ? "whatsapp" : "";
+    if (method) (window as any).gtag?.("event", "contact_click", { contact_method: method });
+  });
+</script>
 
 <style>
   .footer { background: var(--noir); border-top: 1px solid rgba(200, 169, 106, 0.35); color: var(--warm-white); padding: 72px 0 32px; }
