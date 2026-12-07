@@ -16,6 +16,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) =>
+        !["/booking-confirmed/", "/free-audit/checklist/", "/unsubscribed/"].includes(new URL(page).pathname) &&
         !page.includes("/thank-you/") && !page.includes("/checkout/") && !page.includes("/order-confirmed/") && !projects.some((slug) => page.endsWith(`/work/${slug}/`)),
     }),
   ],
